@@ -1,0 +1,695 @@
+/* ===========================
+   ETERNA — LP スタイルシート
+   洗練されたミニマルデザイン
+=========================== */
+
+/* --- リセット & 基本設定 --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --cream:    #F8F5F0;
+    --ivory:    #F2EDE6;
+    --sand:     #E8E0D5;
+    --muted:    #B5A99A;
+    --brown:    #8C7B6B;
+    --charcoal: #3A3530;
+    --black:    #1E1B18;
+    --accent:   #C4956A;
+    --accent-dark: #A07850;
+    --white:    #FFFFFF;
+
+    --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+    --font-sans:  'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+
+    --transition: 0.3s ease;
+    --shadow-sm: 0 2px 12px rgba(60, 48, 36, 0.08);
+    --shadow-md: 0 8px 40px rgba(60, 48, 36, 0.12);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.7;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* --- ナビゲーション --- */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 0;
+    background: rgba(248, 245, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(181, 169, 154, 0.2);
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--charcoal);
+    transition: color var(--transition);
+}
+
+.logo:hover {
+    color: var(--accent);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--brown);
+    transition: color var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--charcoal);
+}
+
+
+/* --- ボタン --- */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--charcoal);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    padding: 14px 36px;
+    border: 1.5px solid var(--charcoal);
+    border-radius: 0;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--charcoal);
+}
+
+.btn-large {
+    padding: 18px 56px;
+    font-size: 0.9rem;
+}
+
+
+/* --- セクション共通 --- */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    letter-spacing: 0.05em;
+}
+
+
+/* --- ヒーロー --- */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cream) 55%, var(--ivory) 100%);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 80px 80px 80px 10%;
+}
+
+.hero-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-style: italic;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--black);
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+}
+
+.hero-title em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+}
+
+.hero-sub {
+    font-size: 1rem;
+    color: var(--brown);
+    line-height: 1.9;
+    margin-bottom: 48px;
+    max-width: 340px;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 10% 100px 40px;
+}
+
+.image-frame {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4/5;
+    background: var(--ivory);
+    border: 1px solid var(--sand);
+    overflow: hidden;
+    position: relative;
+}
+
+.image-frame::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(196, 149, 106, 0.3);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.image-frame.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-frame.no-image::after {
+    content: 'model.jpg';
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+}
+
+
+/* --- 特徴セクション --- */
+.features {
+    background-color: var(--white);
+    padding: 100px 10%;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    padding: 48px 40px;
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.feature-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.feature-icon {
+    color: var(--accent);
+    margin-bottom: 28px;
+    opacity: 0.85;
+}
+
+.feature-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: var(--brown);
+    line-height: 1.9;
+}
+
+
+/* --- 区切り引用 --- */
+.divider-section {
+    background-color: var(--charcoal);
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+}
+
+
+/* --- お試しセット --- */
+.trial {
+    padding: 100px 10%;
+    background-color: var(--ivory);
+}
+
+.trial-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.trial-text > .section-label {
+    text-align: left;
+    display: block;
+}
+
+.trial-text h2 {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+}
+
+.trial-text p {
+    color: var(--brown);
+    line-height: 1.9;
+    margin-bottom: 36px;
+}
+
+.trial-list {
+    list-style: none;
+    margin-bottom: 40px;
+}
+
+.trial-list li {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sand);
+    letter-spacing: 0.05em;
+}
+
+.trial-list li strong {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.trial-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.price-badge {
+    width: 260px;
+    height: 260px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.5);
+    box-shadow: 0 0 0 16px rgba(196, 149, 106, 0.06);
+}
+
+.price-num {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+}
+
+.price-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--brown);
+}
+
+
+/* --- 使用方法 --- */
+.usage {
+    padding: 100px 10%;
+    background-color: var(--white);
+}
+
+.steps {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.step {
+    flex: 1;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.step-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--accent);
+    opacity: 0.5;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.step h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    letter-spacing: 0.05em;
+}
+
+.step p {
+    font-size: 0.85rem;
+    color: var(--brown);
+    line-height: 1.9;
+}
+
+.step-divider {
+    width: 1px;
+    height: 120px;
+    background: var(--sand);
+    margin-top: 60px;
+    flex-shrink: 0;
+}
+
+
+/* --- レビュー --- */
+.reviews {
+    padding: 100px 10%;
+    background-color: var(--cream);
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    padding: 40px 36px;
+    transition: box-shadow var(--transition);
+}
+
+.review-card:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.stars {
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+.review-card p {
+    font-size: 0.9rem;
+    color: var(--brown);
+    line-height: 1.9;
+    margin-bottom: 24px;
+    font-style: italic;
+}
+
+.reviewer {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+}
+
+
+/* --- 最終CTA --- */
+.final-cta {
+    background-color: var(--charcoal);
+    padding: 120px 10%;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+}
+
+.final-cta p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 48px;
+    letter-spacing: 0.08em;
+}
+
+.final-cta .btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+}
+
+.final-cta .btn-primary:hover {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+
+/* --- フッター --- */
+footer {
+    background-color: var(--black);
+    padding: 48px;
+    text-align: center;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    letter-spacing: 0.4em;
+    color: var(--cream);
+    margin-bottom: 16px;
+    font-weight: 300;
+}
+
+.footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+}
+
+
+/* === レスポンシブ === */
+@media (max-width: 900px) {
+
+    .nav-inner {
+        padding: 0 24px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    /* ヒーロー */
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 100px 24px 48px;
+        text-align: center;
+    }
+
+    .hero-sub {
+        max-width: 100%;
+    }
+
+    .hero-image {
+        min-height: 60vw;
+        padding: 0 24px 64px;
+        justify-content: center;
+    }
+
+    .image-frame {
+        max-width: 360px;
+        aspect-ratio: 3/4;
+    }
+
+    /* 特徴 */
+    .features {
+        padding: 80px 24px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* 引用 */
+    .divider-section {
+        padding: 80px 24px;
+    }
+
+    /* お試し */
+    .trial {
+        padding: 80px 24px;
+    }
+
+    .trial-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+    }
+
+    .trial-text > .section-label {
+        text-align: center;
+    }
+
+    /* ステップ */
+    .usage {
+        padding: 80px 24px;
+    }
+
+    .steps {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .step {
+        padding: 0 16px;
+        max-width: 400px;
+    }
+
+    .step-divider {
+        width: 80px;
+        height: 1px;
+        margin: 0;
+    }
+
+    /* レビュー */
+    .reviews {
+        padding: 80px 24px;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* CTA */
+    .final-cta {
+        padding: 80px 24px;
+    }
+}
